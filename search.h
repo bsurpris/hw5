@@ -7,6 +7,12 @@
 
 #pragma once
 
+#include <functional>
+#include <queue>
+#include <utility>
+#include <vector>
+
+#include "lead_queue.h"
 #include "mothership.h"
 #include "seafloor_survey.h"
 
@@ -20,12 +26,25 @@ public:
   SearchResult findShipwreck(); // REQUIRED
 
 private:
+
+  using Exploration = std::pair<long long, int>;
+
   Mothership &mothership; // REQUIRED
 
-  SeafloorSurvey seafloorSurvey; // OPTIONAL
+  std::vector<int> lastSegments; // fartherst safe segment of each path
+  SeafloorSurvey survey;
+  LeadQueue leads;
+  std::priority_queue<Exploration, std::vector<Exploration>, std::greater<Exploration>> explorationQueue;
 
-  // int robotsExplored = 0; // EXAMPLE
-  // RobotSelector robotSelector; // EXAMPLE
+  int explorer = -1;
+  int explorerGoal = 0;
+  long long drivenSegments = 0;
+  long long debrisFound = 0;
 
-  // bool isReachable(int robot) const; // EXAMPLE
+  void findLastSegments();
+  long long explorationPriority(int robot) const;
+  bool startStride();
+
+  bool drive(int robot, int limit);
+  void investigate(Location debris);
 };

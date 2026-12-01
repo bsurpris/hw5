@@ -7,17 +7,23 @@
 #include <vector>
 
 #include "mothership.h"
+struct Signal
+{
+  int hits;
+  int observed;
+};
 
 class SeafloorSurvey
 {
 public:
+  explicit SeafloorSurvey(int robotCount);
+
   void recordDebris(Location location);
-  int getSignalStrength(Location location) const;
+  
+  Signal getSignal(Location location, const Mothership &mothership) const;
 
   // bool hasDebris() const; // EXAMPLE
 
 private:
-  std::vector<Location> debrisLocations; // TOY APPROACH
-
-  // int discoveriesRecorded = 0; // EXAMPLE
+  std::vector<std::vector<int>> debrisByRobot;
 };
